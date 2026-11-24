@@ -1,0 +1,7767 @@
+{
+ "thresholds": [
+  0.001,
+  0.01,
+  0.1
+ ],
+ "dtypes": [
+  "fp16",
+  "int8"
+ ],
+ "ops": [
+  {
+   "name": "conv_proj",
+   "op_type": "Conv2d",
+   "category": "conv",
+   "order": 0,
+   "input": {
+    "shape": [
+     3,
+     224,
+     224
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 150528.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0,
+     "0.01": 0.005941751700680272,
+     "0.1": 0.053166374362244896
+    },
+    "two_four_compliance": NaN,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 301056.0,
+      "bitmap": 319872.0,
+      "csr": 652292.0,
+      "coo": 752640.0,
+      "two_four": 169344.0
+     },
+     "int8": {
+      "dense": 150528.0,
+      "bitmap": 169344.0,
+      "csr": 501764.0,
+      "coo": 602112.0,
+      "two_four": 94080.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 301056.0,
+     "int8": 150528.0
+    }
+   },
+   "output": {
+    "shape": [
+     768,
+     14,
+     14
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 150528.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.020132825786564626,
+     "0.01": 0.19463329081632652,
+     "0.1": 0.7384130527210885
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 301056.0,
+      "bitmap": 319872.0,
+      "csr": 602900.0,
+      "coo": 752640.0,
+      "two_four": 169344.0
+     },
+     "int8": {
+      "dense": 150528.0,
+      "bitmap": 169344.0,
+      "csr": 452372.0,
+      "coo": 602112.0,
+      "two_four": 94080.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 301056.0,
+     "int8": 150528.0
+    }
+   },
+   "weight": {
+    "numel": 589824,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.3473968505859375,
+     "0.01": 0.8714362250434028,
+     "0.1": 0.9999169243706597
+    },
+    "rows": 768,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1179648,
+      "bitmap": 1253376,
+      "csr": 2362372,
+      "coo": 3538944,
+      "two_four": 663552
+     },
+     "int8": {
+      "dense": 589824,
+      "bitmap": 663552,
+      "csr": 1772548,
+      "coo": 2949120,
+      "two_four": 368640
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_0.ln_1",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 1,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.010269722927241962,
+     "0.01": 0.09861628859983079,
+     "0.1": 0.6990177004018613
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.35206658470812185,
+     "0.01": 0.5911624365482233,
+     "0.1": 0.8781469966159052
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.08072916666666667,
+     "0.01": 0.4713541666666667,
+     "0.1": 0.8385416666666666
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_0.self_attention",
+   "op_type": "MultiheadAttention",
+   "category": "attention",
+   "order": 2,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.35206658470812185,
+     "0.01": 0.5911624365482233,
+     "0.1": 0.8781469966159052
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.040768096975465316,
+     "0.01": 0.3595679594966159,
+     "0.1": 0.9185602659686971
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 1769472,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.04289584689670139,
+     "0.01": 0.3894302933304398,
+     "0.1": 0.9672744185836227
+    },
+    "rows": 2304,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 3538944,
+      "bitmap": 3760128,
+      "csr": 7087108,
+      "coo": 10616832,
+      "two_four": 1990656
+     },
+     "int8": {
+      "dense": 1769472,
+      "bitmap": 1990656,
+      "csr": 5317636,
+      "coo": 8847360,
+      "two_four": 1105920
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_0.ln_2",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 3,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.009718657466159053,
+     "0.01": 0.09618161749153976,
+     "0.1": 0.6958639620346869
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999735617597,
+    "sparsity": 2.643824027072758e-08,
+    "near_zero": {
+     "0.001": 0.1778830768824027,
+     "0.01": 0.35152165291878174,
+     "0.1": 0.712815236357868
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.992,
+      "csr": 605975.984,
+      "coo": 756479.98,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.996,
+      "csr": 454679.988,
+      "coo": 605183.984,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.109375,
+     "0.01": 0.23828125,
+     "0.1": 0.55859375
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_0.mlp.0",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 4,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999735617597,
+    "sparsity": 2.643824027072758e-08,
+    "near_zero": {
+     "0.001": 0.1778830768824027,
+     "0.01": 0.35152165291878174,
+     "0.1": 0.712815236357868
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.992,
+      "csr": 605975.984,
+      "coo": 756479.98,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.996,
+      "csr": 454679.988,
+      "coo": 605183.984,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.03797475478532149,
+     "0.01": 0.40017477990164974,
+     "0.1": 0.7554204308111252
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.06388092041015625,
+     "0.01": 0.5198576185438368,
+     "0.1": 0.9943368699815538
+    },
+    "rows": 3072,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9449476,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7090180,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_0.mlp.1",
+   "op_type": "GELU",
+   "category": "activation",
+   "order": 5,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.03797475478532149,
+     "0.01": 0.40017477990164974,
+     "0.1": 0.7554204308111252
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.999994041481599,
+    "sparsity": 5.958518401015229e-06,
+    "near_zero": {
+     "0.001": 0.07681885839678511,
+     "0.01": 0.6586556749682742,
+     "0.1": 0.839447064033418
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286008.788,
+      "csr": 2421513.576,
+      "coo": 3025901.97,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680828.394,
+      "csr": 1816333.182,
+      "coo": 2420721.576,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": null
+  },
+  {
+   "name": "encoder.layers.encoder_layer_0.mlp.3",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 6,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.999994041481599,
+    "sparsity": 5.958518401015229e-06,
+    "near_zero": {
+     "0.001": 0.07681885839678511,
+     "0.01": 0.6586556749682742,
+     "0.1": 0.839447064033418
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286008.788,
+      "csr": 2421513.576,
+      "coo": 3025901.97,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680828.394,
+      "csr": 1816333.182,
+      "coo": 2420721.576,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.012592031514382403,
+     "0.01": 0.12461578627326565,
+     "0.1": 0.6275879468062606
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.13474146525065103,
+     "0.01": 0.8050808376736112,
+     "0.1": 0.9989488389756944
+    },
+    "rows": 768,
+    "cols": 3072,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9440260,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7080964,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_1.ln_1",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 7,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999471235195,
+    "sparsity": 5.287648054145516e-08,
+    "near_zero": {
+     "0.001": 0.00991876850676819,
+     "0.01": 0.09870666772419628,
+     "0.1": 0.6191325613367175
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.984,
+      "csr": 605975.968,
+      "coo": 756479.96,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.992,
+      "csr": 454679.976,
+      "coo": 605183.968,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.2798391497461929,
+     "0.01": 0.4777604695431472,
+     "0.1": 0.7306088065778342
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.05078125,
+     "0.01": 0.3229166666666667,
+     "0.1": 0.55078125
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_1.self_attention",
+   "op_type": "MultiheadAttention",
+   "category": "attention",
+   "order": 8,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.2798391497461929,
+     "0.01": 0.4777604695431472,
+     "0.1": 0.7306088065778342
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.026293689192047377,
+     "0.01": 0.24803257191201353,
+     "0.1": 0.846928035109983
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 1769472,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.04064037181712963,
+     "0.01": 0.3646076343677662,
+     "0.1": 0.9792299623842593
+    },
+    "rows": 2304,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 3538944,
+      "bitmap": 3760128,
+      "csr": 7087108,
+      "coo": 10616832,
+      "two_four": 1990656
+     },
+     "int8": {
+      "dense": 1769472,
+      "bitmap": 1990656,
+      "csr": 5317636,
+      "coo": 8847360,
+      "two_four": 1105920
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_1.ln_2",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 9,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.010226218802876481,
+     "0.01": 0.10170615217851099,
+     "0.1": 0.6382128146150592
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.21428436971235196,
+     "0.01": 0.28086687024111673,
+     "0.1": 0.4412677929357022
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.08072916666666667,
+     "0.01": 0.3502604166666667,
+     "0.1": 0.4348958333333333
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_1.mlp.0",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 10,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.21428436971235196,
+     "0.01": 0.28086687024111673,
+     "0.1": 0.4412677929357022
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0007219457222927242,
+     "0.01": 0.0071924075983502535,
+     "0.1": 0.06868267832593063
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.035962422688802086,
+     "0.01": 0.3317108154296875,
+     "0.1": 0.9909078809950087
+    },
+    "rows": 3072,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9449476,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7090180,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_1.mlp.1",
+   "op_type": "GELU",
+   "category": "activation",
+   "order": 11,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0007219457222927242,
+     "0.01": 0.0071924075983502535,
+     "0.1": 0.06868267832593063
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9991763926343062,
+    "sparsity": 0.0008236073656937395,
+    "near_zero": {
+     "0.001": 0.1820424036326142,
+     "0.01": 0.2777951664287225,
+     "0.1": 0.6321040212563451
+    },
+    "two_four_compliance": 0.0005115270727580372,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285019.132,
+      "csr": 2419534.264,
+      "coo": 3023427.83,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680333.566,
+      "csr": 1814848.698,
+      "coo": 2418742.264,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": null
+  },
+  {
+   "name": "encoder.layers.encoder_layer_1.mlp.3",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 12,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9991763926343062,
+    "sparsity": 0.0008236073656937395,
+    "near_zero": {
+     "0.001": 0.1820424036326142,
+     "0.01": 0.2777951664287225,
+     "0.1": 0.6321040212563451
+    },
+    "two_four_compliance": 0.0005115270727580372,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285019.132,
+      "csr": 2419534.264,
+      "coo": 3023427.83,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680333.566,
+      "csr": 1814848.698,
+      "coo": 2418742.264,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.014110260681049069,
+     "0.01": 0.13799763377749577,
+     "0.1": 0.6597608793358714
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0917710198296441,
+     "0.01": 0.6370374891493056,
+     "0.1": 0.9976840549045138
+    },
+    "rows": 768,
+    "cols": 3072,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9440260,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7080964,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_2.ln_1",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 13,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.008659951353637901,
+     "0.01": 0.08617697758037225,
+     "0.1": 0.5590607947335026
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.2077017766497462,
+     "0.01": 0.42215708280456854,
+     "0.1": 0.6373564403553299
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.03125,
+     "0.01": 0.21354166666666666,
+     "0.1": 0.4856770833333333
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_2.self_attention",
+   "op_type": "MultiheadAttention",
+   "category": "attention",
+   "order": 14,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.2077017766497462,
+     "0.01": 0.42215708280456854,
+     "0.1": 0.6373564403553299
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.017512386315566834,
+     "0.01": 0.1708980673646362,
+     "0.1": 0.7390226046954315
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 1769472,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.03600791648582176,
+     "0.01": 0.3327987105758102,
+     "0.1": 0.9839370162398727
+    },
+    "rows": 2304,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 3538944,
+      "bitmap": 3760128,
+      "csr": 7087108,
+      "coo": 10616832,
+      "two_four": 1990656
+     },
+     "int8": {
+      "dense": 1769472,
+      "bitmap": 1990656,
+      "csr": 5317636,
+      "coo": 8847360,
+      "two_four": 1105920
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_2.ln_2",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 15,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999603426396,
+    "sparsity": 3.965736040609137e-08,
+    "near_zero": {
+     "0.001": 0.009093961505922166,
+     "0.01": 0.09029785321489002,
+     "0.1": 0.5678901094543147
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.988,
+      "csr": 605975.976,
+      "coo": 756479.97,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.994,
+      "csr": 454679.982,
+      "coo": 605183.976,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.2525414551607445,
+     "0.01": 0.3016956429780034,
+     "0.1": 0.4455217983291032
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.16666666666666666,
+     "0.01": 0.3658854166666667,
+     "0.1": 0.4479166666666667
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_2.mlp.0",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 16,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.2525414551607445,
+     "0.01": 0.3016956429780034,
+     "0.1": 0.4455217983291032
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0008013034052453469,
+     "0.01": 0.008022406408629442,
+     "0.1": 0.07932994593379865
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.04071002536349826,
+     "0.01": 0.3709644741482205,
+     "0.1": 0.986246320936415
+    },
+    "rows": 3072,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9449476,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7090180,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_2.mlp.1",
+   "op_type": "GELU",
+   "category": "activation",
+   "order": 17,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0008013034052453469,
+     "0.01": 0.008022406408629442,
+     "0.1": 0.07932994593379865
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.999251850676819,
+    "sparsity": 0.000748149323181049,
+    "near_zero": {
+     "0.001": 0.13025480184538918,
+     "0.01": 0.18775038665926397,
+     "0.1": 0.501230564588621
+    },
+    "two_four_compliance": 0.000522168464467005,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285110.464,
+      "csr": 2419716.928,
+      "coo": 3023656.16,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680379.232,
+      "csr": 1814985.696,
+      "coo": 2418924.928,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": null
+  },
+  {
+   "name": "encoder.layers.encoder_layer_2.mlp.3",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 18,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.999251850676819,
+    "sparsity": 0.000748149323181049,
+    "near_zero": {
+     "0.001": 0.13025480184538918,
+     "0.01": 0.18775038665926397,
+     "0.1": 0.501230564588621
+    },
+    "two_four_compliance": 0.000522168464467005,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285110.464,
+      "csr": 2419716.928,
+      "coo": 3023656.16,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680379.232,
+      "csr": 1814985.696,
+      "coo": 2418924.928,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.011105369606598985,
+     "0.01": 0.10935626850676819,
+     "0.1": 0.6140832143612521
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0931515163845486,
+     "0.01": 0.6411726209852431,
+     "0.1": 0.9996558295355903
+    },
+    "rows": 768,
+    "cols": 3072,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9440260,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7080964,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_3.ln_1",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 19,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.007384676395939086,
+     "0.01": 0.07338969966159052,
+     "0.1": 0.5090714361252116
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999735617597,
+    "sparsity": 2.643824027072758e-08,
+    "near_zero": {
+     "0.001": 0.20217051343062606,
+     "0.01": 0.3647598218062606,
+     "0.1": 0.5829020859771573
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.992,
+      "csr": 605975.984,
+      "coo": 756479.98,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.996,
+      "csr": 454679.988,
+      "coo": 605183.984,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.05078125,
+     "0.01": 0.28125,
+     "0.1": 0.4127604166666667
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_3.self_attention",
+   "op_type": "MultiheadAttention",
+   "category": "attention",
+   "order": 20,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999735617597,
+    "sparsity": 2.643824027072758e-08,
+    "near_zero": {
+     "0.001": 0.20217051343062606,
+     "0.01": 0.3647598218062606,
+     "0.1": 0.5829020859771573
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.992,
+      "csr": 605975.984,
+      "coo": 756479.98,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.996,
+      "csr": 454679.988,
+      "coo": 605183.984,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.013350214149746194,
+     "0.01": 0.13116291243654823,
+     "0.1": 0.6553869500846023
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 1769472,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.03504491735387732,
+     "0.01": 0.3257276746961806,
+     "0.1": 0.9854210747612847
+    },
+    "rows": 2304,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 3538944,
+      "bitmap": 3760128,
+      "csr": 7087108,
+      "coo": 10616832,
+      "two_four": 1990656
+     },
+     "int8": {
+      "dense": 1769472,
+      "bitmap": 1990656,
+      "csr": 5317636,
+      "coo": 8847360,
+      "two_four": 1105920
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_3.ln_2",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 21,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.006915001057529611,
+     "0.01": 0.0687556842216582,
+     "0.1": 0.48859819162436546
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.18175515545685278,
+     "0.01": 0.2713625475888325,
+     "0.1": 0.38561137108714044
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.053385416666666664,
+     "0.01": 0.2760416666666667,
+     "0.1": 0.37109375
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_3.mlp.0",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 22,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.18175515545685278,
+     "0.01": 0.2713625475888325,
+     "0.1": 0.38561137108714044
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.00039874814932318103,
+     "0.01": 0.003992375872461929,
+     "0.1": 0.03982800933269882
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.031768798828125,
+     "0.01": 0.3000755310058594,
+     "0.1": 0.9957330491807725
+    },
+    "rows": 3072,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9449476,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7090180,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_3.mlp.1",
+   "op_type": "GELU",
+   "category": "activation",
+   "order": 23,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.00039874814932318103,
+     "0.01": 0.003992375872461929,
+     "0.1": 0.03982800933269882
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9995661683058376,
+    "sparsity": 0.00043383169416243654,
+    "near_zero": {
+     "0.001": 0.08086517819373942,
+     "0.01": 0.18945396771890863,
+     "0.1": 0.5623583637373096
+    },
+    "two_four_compliance": 0.00019237785532994923,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285490.904,
+      "csr": 2420477.808,
+      "coo": 3024607.26,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680569.452,
+      "csr": 1815556.356,
+      "coo": 2419685.808,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": null
+  },
+  {
+   "name": "encoder.layers.encoder_layer_3.mlp.3",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 24,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9995661683058376,
+    "sparsity": 0.00043383169416243654,
+    "near_zero": {
+     "0.001": 0.08086517819373942,
+     "0.01": 0.18945396771890863,
+     "0.1": 0.5623583637373096
+    },
+    "two_four_compliance": 0.00019237785532994923,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285490.904,
+      "csr": 2420477.808,
+      "coo": 3024607.26,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680569.452,
+      "csr": 1815556.356,
+      "coo": 2419685.808,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.009406752326565144,
+     "0.01": 0.09305616804145517,
+     "0.1": 0.613776755499154
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.07195154825846355,
+     "0.01": 0.5782279968261719,
+     "0.1": 0.9996990627712674
+    },
+    "rows": 768,
+    "cols": 3072,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9440260,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7080964,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_4.ln_1",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 25,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.005647009835025381,
+     "0.01": 0.056089057212351946,
+     "0.1": 0.4453944056683587
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.2301007693527919,
+     "0.01": 0.3526901173857868,
+     "0.1": 0.5485122805626057
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.08984375,
+     "0.01": 0.2916666666666667,
+     "0.1": 0.3984375
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_4.self_attention",
+   "op_type": "MultiheadAttention",
+   "category": "attention",
+   "order": 26,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.2301007693527919,
+     "0.01": 0.3526901173857868,
+     "0.1": 0.5485122805626057
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.010294125423011844,
+     "0.01": 0.10195834655245346,
+     "0.1": 0.6302908074238579
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 1769472,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.035152294017650465,
+     "0.01": 0.32337047435619215,
+     "0.1": 0.9833588776765047
+    },
+    "rows": 2304,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 3538944,
+      "bitmap": 3760128,
+      "csr": 7087108,
+      "coo": 10616832,
+      "two_four": 1990656
+     },
+     "int8": {
+      "dense": 1769472,
+      "bitmap": 1990656,
+      "csr": 5317636,
+      "coo": 8847360,
+      "two_four": 1105920
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_4.ln_2",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 27,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.005002353003384094,
+     "0.01": 0.04984663176818951,
+     "0.1": 0.40973700560490695
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.10676411802030457,
+     "0.01": 0.2309112997038917,
+     "0.1": 0.3849472953680203
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.028645833333333332,
+     "0.01": 0.15234375,
+     "0.1": 0.3111979166666667
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_4.mlp.0",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 28,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.10676411802030457,
+     "0.01": 0.2309112997038917,
+     "0.1": 0.3849472953680203
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.00032297945748730963,
+     "0.01": 0.0032397717057952623,
+     "0.1": 0.03237472570325719
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.029132419162326388,
+     "0.01": 0.2815280490451389,
+     "0.1": 0.9963429768880209
+    },
+    "rows": 3072,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9449476,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7090180,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_4.mlp.1",
+   "op_type": "GELU",
+   "category": "activation",
+   "order": 29,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.00032297945748730963,
+     "0.01": 0.0032397717057952623,
+     "0.1": 0.03237472570325719
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.999813177479907,
+    "sparsity": 0.00018682252009306262,
+    "near_zero": {
+     "0.001": 0.03944278103849408,
+     "0.01": 0.15115704645198816,
+     "0.1": 0.5665377703310067
+    },
+    "two_four_compliance": 4.10718062605753e-05,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285789.876,
+      "csr": 2421075.752,
+      "coo": 3025354.69,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680718.938,
+      "csr": 1816004.814,
+      "coo": 2420283.752,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": null
+  },
+  {
+   "name": "encoder.layers.encoder_layer_4.mlp.3",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 30,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.999813177479907,
+    "sparsity": 0.00018682252009306262,
+    "near_zero": {
+     "0.001": 0.03944278103849408,
+     "0.01": 0.15115704645198816,
+     "0.1": 0.5665377703310067
+    },
+    "two_four_compliance": 4.10718062605753e-05,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285789.876,
+      "csr": 2421075.752,
+      "coo": 3025354.69,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680718.938,
+      "csr": 1816004.814,
+      "coo": 2420283.752,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.007841648159898478,
+     "0.01": 0.07780619447969543,
+     "0.1": 0.5824401570431472
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.060387505425347224,
+     "0.01": 0.5208197699652778,
+     "0.1": 0.9997749328613281
+    },
+    "rows": 768,
+    "cols": 3072,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9440260,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7080964,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_5.ln_1",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 31,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.004149468591370558,
+     "0.01": 0.04146187605752961,
+     "0.1": 0.3647976284898477
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.13920620505499154,
+     "0.01": 0.2981162357233503,
+     "0.1": 0.5193489054568527
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.04296875,
+     "0.01": 0.203125,
+     "0.1": 0.3658854166666667
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_5.self_attention",
+   "op_type": "MultiheadAttention",
+   "category": "attention",
+   "order": 32,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.13920620505499154,
+     "0.01": 0.2981162357233503,
+     "0.1": 0.5193489054568527
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.008023688663282572,
+     "0.01": 0.07991728796531303,
+     "0.1": 0.5830655139593909
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 1769472,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.03232263635706018,
+     "0.01": 0.3039262559678819,
+     "0.1": 0.9853651258680556
+    },
+    "rows": 2304,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 3538944,
+      "bitmap": 3760128,
+      "csr": 7087108,
+      "coo": 10616832,
+      "two_four": 1990656
+     },
+     "int8": {
+      "dense": 1769472,
+      "bitmap": 1990656,
+      "csr": 5317636,
+      "coo": 8847360,
+      "two_four": 1105920
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_5.ln_2",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 33,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.00372128807106599,
+     "0.01": 0.03710299016497462,
+     "0.1": 0.3335921372673435
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.03767063240270727,
+     "0.01": 0.14899940513959392,
+     "0.1": 0.3525621959602369
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0078125,
+     "0.01": 0.061197916666666664,
+     "0.1": 0.23958333333333334
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_5.mlp.0",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 34,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.03767063240270727,
+     "0.01": 0.14899940513959392,
+     "0.1": 0.3525621959602369
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.00025708214361252113,
+     "0.01": 0.0025815685807952624,
+     "0.1": 0.025843515360617596
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.02703560723198785,
+     "0.01": 0.2640465630425347,
+     "0.1": 0.9962556627061632
+    },
+    "rows": 3072,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9449476,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7090180,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_5.mlp.1",
+   "op_type": "GELU",
+   "category": "activation",
+   "order": 35,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.00025708214361252113,
+     "0.01": 0.0025815685807952624,
+     "0.1": 0.025843515360617596
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9998839757825719,
+    "sparsity": 0.00011602421742808798,
+    "near_zero": {
+     "0.001": 0.013274980832275804,
+     "0.01": 0.0992204684856176,
+     "0.1": 0.5597487111357868
+    },
+    "two_four_compliance": 2.643824027072758e-08,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285875.568,
+      "csr": 2421247.136,
+      "coo": 3025568.92,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680761.784,
+      "csr": 1816133.352,
+      "coo": 2420455.136,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": null
+  },
+  {
+   "name": "encoder.layers.encoder_layer_5.mlp.3",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 36,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9998839757825719,
+    "sparsity": 0.00011602421742808798,
+    "near_zero": {
+     "0.001": 0.013274980832275804,
+     "0.01": 0.0992204684856176,
+     "0.1": 0.5597487111357868
+    },
+    "two_four_compliance": 2.643824027072758e-08,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285875.568,
+      "csr": 2421247.136,
+      "coo": 3025568.92,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680761.784,
+      "csr": 1816133.352,
+      "coo": 2420455.136,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.006322652284263959,
+     "0.01": 0.06287325507614214,
+     "0.1": 0.5186318210659898
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.05039554172092014,
+     "0.01": 0.45757971869574654,
+     "0.1": 0.999735090467665
+    },
+    "rows": 768,
+    "cols": 3072,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9440260,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7080964,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_6.ln_1",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 37,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.003102434961928934,
+     "0.01": 0.030996906725888326,
+     "0.1": 0.2900844305203046
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.09797033629441625,
+     "0.01": 0.23169659475465312,
+     "0.1": 0.49404349090524535
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.03125,
+     "0.01": 0.14322916666666666,
+     "0.1": 0.3033854166666667
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_6.self_attention",
+   "op_type": "MultiheadAttention",
+   "category": "attention",
+   "order": 38,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.09797033629441625,
+     "0.01": 0.23169659475465312,
+     "0.1": 0.49404349090524535
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.00562628225465313,
+     "0.01": 0.05603867914551607,
+     "0.1": 0.4807712827834179
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 1769472,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.031128494827835647,
+     "0.01": 0.29365483036747686,
+     "0.1": 0.9866005226417824
+    },
+    "rows": 2304,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 3538944,
+      "bitmap": 3760128,
+      "csr": 7087108,
+      "coo": 10616832,
+      "two_four": 1990656
+     },
+     "int8": {
+      "dense": 1769472,
+      "bitmap": 1990656,
+      "csr": 5317636,
+      "coo": 8847360,
+      "two_four": 1105920
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_6.ln_2",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 39,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.0026724698604060912,
+     "0.01": 0.026690183481387478,
+     "0.1": 0.2535963012901861
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.022172060067681895,
+     "0.01": 0.10045309856175973,
+     "0.1": 0.3365081165397631
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.00390625,
+     "0.01": 0.0234375,
+     "0.1": 0.1484375
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_6.mlp.0",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 40,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.022172060067681895,
+     "0.01": 0.10045309856175973,
+     "0.1": 0.3365081165397631
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.00023058441730118443,
+     "0.01": 0.0023125231334602367,
+     "0.1": 0.02318487600465313
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.026372273763020832,
+     "0.01": 0.25922181871202254,
+     "0.1": 0.9963226318359375
+    },
+    "rows": 3072,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9449476,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7090180,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_6.mlp.1",
+   "op_type": "GELU",
+   "category": "activation",
+   "order": 41,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.00023058441730118443,
+     "0.01": 0.0023125231334602367,
+     "0.1": 0.02318487600465313
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9999035070325719,
+    "sparsity": 9.649296742808798e-05,
+    "near_zero": {
+     "0.001": 0.010712226364213198,
+     "0.01": 0.08717914882085448,
+     "0.1": 0.5566296432159475
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285899.208,
+      "csr": 2421294.416,
+      "coo": 3025628.02,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680773.604,
+      "csr": 1816168.812,
+      "coo": 2420502.416,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": null
+  },
+  {
+   "name": "encoder.layers.encoder_layer_6.mlp.3",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 42,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9999035070325719,
+    "sparsity": 9.649296742808798e-05,
+    "near_zero": {
+     "0.001": 0.010712226364213198,
+     "0.01": 0.08717914882085448,
+     "0.1": 0.5566296432159475
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285899.208,
+      "csr": 2421294.416,
+      "coo": 3025628.02,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680773.604,
+      "csr": 1816168.812,
+      "coo": 2420502.416,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.004918530562605753,
+     "0.01": 0.04912626903553299,
+     "0.1": 0.43802495769881555
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0399979485405816,
+     "0.01": 0.3789354960123698,
+     "0.1": 0.9997999403211806
+    },
+    "rows": 768,
+    "cols": 3072,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9440260,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7080964,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_7.ln_1",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 43,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999735617597,
+    "sparsity": 2.643824027072758e-08,
+    "near_zero": {
+     "0.001": 0.0022370717005076144,
+     "0.01": 0.02234466211928934,
+     "0.1": 0.21691923117597292
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.992,
+      "csr": 605975.984,
+      "coo": 756479.98,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.996,
+      "csr": 454679.988,
+      "coo": 605183.984,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.022378463409475465,
+     "0.01": 0.128785546214044,
+     "0.1": 0.46222205478003386
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.005208333333333333,
+     "0.01": 0.018229166666666668,
+     "0.1": 0.21354166666666666
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_7.self_attention",
+   "op_type": "MultiheadAttention",
+   "category": "attention",
+   "order": 44,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.022378463409475465,
+     "0.01": 0.128785546214044,
+     "0.1": 0.46222205478003386
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.005444506133671743,
+     "0.01": 0.05442812764382403,
+     "0.1": 0.49014625634517767
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 1769472,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.027133517795138888,
+     "0.01": 0.26256928620515047,
+     "0.1": 0.9866903799551504
+    },
+    "rows": 2304,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 3538944,
+      "bitmap": 3760128,
+      "csr": 7087108,
+      "coo": 10616832,
+      "two_four": 1990656
+     },
+     "int8": {
+      "dense": 1769472,
+      "bitmap": 1990656,
+      "csr": 5317636,
+      "coo": 8847360,
+      "two_four": 1105920
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_7.ln_2",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 45,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999735617597,
+    "sparsity": 2.643824027072758e-08,
+    "near_zero": {
+     "0.001": 0.0020547139382402707,
+     "0.01": 0.020565447863790186,
+     "0.1": 0.20065026173857867
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.992,
+      "csr": 605975.984,
+      "coo": 756479.98,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.996,
+      "csr": 454679.988,
+      "coo": 605183.984,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.011913969966159052,
+     "0.01": 0.06278442258883249,
+     "0.1": 0.2737897763324873
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0026041666666666665,
+     "0.01": 0.010416666666666666,
+     "0.1": 0.0859375
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_7.mlp.0",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 46,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.011913969966159052,
+     "0.01": 0.06278442258883249,
+     "0.1": 0.2737897763324873
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.00016783325401861253,
+     "0.01": 0.001682427162648054,
+     "0.1": 0.016927879785321488
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.025544908311631944,
+     "0.01": 0.2497533162434896,
+     "0.1": 0.9959454006618924
+    },
+    "rows": 3072,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9449476,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7090180,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_7.mlp.1",
+   "op_type": "GELU",
+   "category": "activation",
+   "order": 47,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.00016783325401861253,
+     "0.01": 0.001682427162648054,
+     "0.1": 0.016927879785321488
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9996963634200507,
+    "sparsity": 0.00030363657994923857,
+    "near_zero": {
+     "0.001": 0.03401193025592217,
+     "0.01": 0.13427318964149745,
+     "0.1": 0.6006454698075296
+    },
+    "two_four_compliance": 3.819003807106599e-05,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285648.488,
+      "csr": 2420792.976,
+      "coo": 3025001.22,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680648.244,
+      "csr": 1815792.732,
+      "coo": 2420000.976,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": null
+  },
+  {
+   "name": "encoder.layers.encoder_layer_7.mlp.3",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 48,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9996963634200507,
+    "sparsity": 0.00030363657994923857,
+    "near_zero": {
+     "0.001": 0.03401193025592217,
+     "0.01": 0.13427318964149745,
+     "0.1": 0.6006454698075296
+    },
+    "two_four_compliance": 3.819003807106599e-05,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285648.488,
+      "csr": 2420792.976,
+      "coo": 3025001.22,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680648.244,
+      "csr": 1815792.732,
+      "coo": 2420000.976,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.004081284369712352,
+     "0.01": 0.04080335236886633,
+     "0.1": 0.37828599566412857
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.03241178724500868,
+     "0.01": 0.31563398573133683,
+     "0.1": 0.9993646409776475
+    },
+    "rows": 768,
+    "cols": 3072,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9440260,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7080964,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_8.ln_1",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 49,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0017435887267343486,
+     "0.01": 0.017460157571912015,
+     "0.1": 0.1724847847927242
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.01622973508883249,
+     "0.01": 0.08094985987732657,
+     "0.1": 0.40900207540186123
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0078125,
+     "0.01": 0.01171875,
+     "0.1": 0.11979166666666667
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_8.self_attention",
+   "op_type": "MultiheadAttention",
+   "category": "attention",
+   "order": 50,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.01622973508883249,
+     "0.01": 0.08094985987732657,
+     "0.1": 0.40900207540186123
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.005291706324027073,
+     "0.01": 0.05293665397631134,
+     "0.1": 0.4835761817893401
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 1769472,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.026268287941261573,
+     "0.01": 0.2525516086154514,
+     "0.1": 0.9867994520399306
+    },
+    "rows": 2304,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 3538944,
+      "bitmap": 3760128,
+      "csr": 7087108,
+      "coo": 10616832,
+      "two_four": 1990656
+     },
+     "int8": {
+      "dense": 1769472,
+      "bitmap": 1990656,
+      "csr": 5317636,
+      "coo": 8847360,
+      "two_four": 1105920
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_8.ln_2",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 51,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.001675761421319797,
+     "0.01": 0.016712893929780034,
+     "0.1": 0.1647692470389171
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.010357339255499153,
+     "0.01": 0.02980024587563452,
+     "0.1": 0.19318792301184434
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0078125,
+     "0.01": 0.010416666666666666,
+     "0.1": 0.026041666666666668
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_8.mlp.0",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 52,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.010357339255499153,
+     "0.01": 0.02980024587563452,
+     "0.1": 0.19318792301184434
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 8.203455478003384e-05,
+     "0.01": 0.0008259934168781726,
+     "0.1": 0.008324397208121828
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.024367862277560763,
+     "0.01": 0.23890050252278647,
+     "0.1": 0.9952888488769531
+    },
+    "rows": 3072,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9449476,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7090180,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_8.mlp.1",
+   "op_type": "GELU",
+   "category": "activation",
+   "order": 53,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 8.203455478003384e-05,
+     "0.01": 0.0008259934168781726,
+     "0.1": 0.008324397208121828
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9981019293305837,
+    "sparsity": 0.0018980706694162438,
+    "near_zero": {
+     "0.001": 0.09537526438240271,
+     "0.01": 0.2421979298857868,
+     "0.1": 0.7056134597081218
+    },
+    "two_four_compliance": 0.00038038018189509305,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1283718.636,
+      "csr": 2416933.272,
+      "coo": 3020176.59,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 679683.318,
+      "csr": 1812897.954,
+      "coo": 2416141.272,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": null
+  },
+  {
+   "name": "encoder.layers.encoder_layer_8.mlp.3",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 54,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9981019293305837,
+    "sparsity": 0.0018980706694162438,
+    "near_zero": {
+     "0.001": 0.09537526438240271,
+     "0.01": 0.2421979298857868,
+     "0.1": 0.7056134597081218
+    },
+    "two_four_compliance": 0.00038038018189509305,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1283718.636,
+      "csr": 2416933.272,
+      "coo": 3020176.59,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 679683.318,
+      "csr": 1812897.954,
+      "coo": 2416141.272,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.004546108291032149,
+     "0.01": 0.04538776967005076,
+     "0.1": 0.4206632957910321
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.028289371066623263,
+     "0.01": 0.2754283481174045,
+     "0.1": 0.9963739183213975
+    },
+    "rows": 768,
+    "cols": 3072,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9440260,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7080964,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_9.ln_1",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 55,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999603426396,
+    "sparsity": 3.965736040609137e-08,
+    "near_zero": {
+     "0.001": 0.00157903711928934,
+     "0.01": 0.015833227580372252,
+     "0.1": 0.1565327041032149
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.988,
+      "csr": 605975.976,
+      "coo": 756479.97,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.994,
+      "csr": 454679.982,
+      "coo": 605183.976,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.021546253701353636,
+     "0.01": 0.073080372250423,
+     "0.1": 0.4303428114424704
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.014322916666666666,
+     "0.01": 0.01953125,
+     "0.1": 0.09765625
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_9.self_attention",
+   "op_type": "MultiheadAttention",
+   "category": "attention",
+   "order": 56,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.021546253701353636,
+     "0.01": 0.073080372250423,
+     "0.1": 0.4303428114424704
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.007507085448392555,
+     "0.01": 0.0749166402284264,
+     "0.1": 0.6377049624576988
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 1769472,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.025864212601273147,
+     "0.01": 0.24969764992042823,
+     "0.1": 0.9885881212022569
+    },
+    "rows": 2304,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 3538944,
+      "bitmap": 3760128,
+      "csr": 7087108,
+      "coo": 10616832,
+      "two_four": 1990656
+     },
+     "int8": {
+      "dense": 1769472,
+      "bitmap": 1990656,
+      "csr": 5317636,
+      "coo": 8847360,
+      "two_four": 1105920
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_9.ln_2",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 57,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.001569334285109983,
+     "0.01": 0.015647313874788495,
+     "0.1": 0.1549554780033841
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.005156487944162436,
+     "0.01": 0.023451208227580372,
+     "0.1": 0.16922049492385788
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0026041666666666665,
+     "0.01": 0.006510416666666667,
+     "0.1": 0.014322916666666666
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_9.mlp.0",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 58,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.005156487944162436,
+     "0.01": 0.023451208227580372,
+     "0.1": 0.16922049492385788
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.00011388932952622673,
+     "0.01": 0.00113372461928934,
+     "0.1": 0.011492679912225042
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.025231679280598957,
+     "0.01": 0.24838468763563368,
+     "0.1": 0.9964858161078559
+    },
+    "rows": 3072,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9449476,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7090180,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_9.mlp.1",
+   "op_type": "GELU",
+   "category": "activation",
+   "order": 59,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.00011388932952622673,
+     "0.01": 0.00113372461928934,
+     "0.1": 0.011492679912225042
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9999901881080795,
+    "sparsity": 9.811891920473774e-06,
+    "near_zero": {
+     "0.001": 0.008392968089043993,
+     "0.01": 0.059300589572758036,
+     "0.1": 0.5127058944056684
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286004.124,
+      "csr": 2421504.248,
+      "coo": 3025890.31,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680826.062,
+      "csr": 1816326.186,
+      "coo": 2420712.248,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": null
+  },
+  {
+   "name": "encoder.layers.encoder_layer_9.mlp.3",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 60,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9999901881080795,
+    "sparsity": 9.811891920473774e-06,
+    "near_zero": {
+     "0.001": 0.008392968089043993,
+     "0.01": 0.059300589572758036,
+     "0.1": 0.5127058944056684
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286004.124,
+      "csr": 2421504.248,
+      "coo": 3025890.31,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680826.062,
+      "csr": 1816326.186,
+      "coo": 2420712.248,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.004017436019458545,
+     "0.01": 0.04012086241539763,
+     "0.1": 0.3806312394247039
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.03224605984157986,
+     "0.01": 0.3128768073187934,
+     "0.1": 0.9981782701280382
+    },
+    "rows": 768,
+    "cols": 3072,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9440260,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7080964,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_10.ln_1",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 61,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0014399190989847716,
+     "0.01": 0.014411735934856175,
+     "0.1": 0.1430849989424704
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.007456350465313029,
+     "0.01": 0.057235247461928936,
+     "0.1": 0.40616288599830797
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0026041666666666665,
+     "0.01": 0.0078125,
+     "0.1": 0.07421875
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_10.self_attention",
+   "op_type": "MultiheadAttention",
+   "category": "attention",
+   "order": 62,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.007456350465313029,
+     "0.01": 0.057235247461928936,
+     "0.1": 0.40616288599830797
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0078227051607445,
+     "0.01": 0.0779777918781726,
+     "0.1": 0.6628991116751269
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 1769472,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.024733931929976853,
+     "0.01": 0.24390157063802084,
+     "0.1": 0.9906209309895834
+    },
+    "rows": 2304,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 3538944,
+      "bitmap": 3760128,
+      "csr": 7087108,
+      "coo": 10616832,
+      "two_four": 1990656
+     },
+     "int8": {
+      "dense": 1769472,
+      "bitmap": 1990656,
+      "csr": 5317636,
+      "coo": 8847360,
+      "two_four": 1105920
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_10.ln_2",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 63,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.0014443078468697123,
+     "0.01": 0.01438372461928934,
+     "0.1": 0.14277909528341792
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0015155060279187817,
+     "0.01": 0.015145687923011844,
+     "0.1": 0.148820801607445
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0,
+     "0.01": 0.0,
+     "0.1": 0.0026041666666666665
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_10.mlp.0",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 64,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0015155060279187817,
+     "0.01": 0.015145687923011844,
+     "0.1": 0.148820801607445
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 5.796584179357022e-05,
+     "0.01": 0.0005740634253384094,
+     "0.1": 0.005843617808798647
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.02466117011176215,
+     "0.01": 0.24127282036675346,
+     "0.1": 0.9966562059190538
+    },
+    "rows": 3072,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9449476,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7090180,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_10.mlp.1",
+   "op_type": "GELU",
+   "category": "activation",
+   "order": 65,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 5.796584179357022e-05,
+     "0.01": 0.0005740634253384094,
+     "0.1": 0.005843617808798647
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9999808091423434,
+    "sparsity": 1.9190857656514382e-05,
+    "near_zero": {
+     "0.001": 0.005157958571277496,
+     "0.01": 0.03765851707910321,
+     "0.1": 0.5131127723138748
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285992.772,
+      "csr": 2421481.544,
+      "coo": 3025861.93,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680820.386,
+      "csr": 1816309.158,
+      "coo": 2420689.544,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": null
+  },
+  {
+   "name": "encoder.layers.encoder_layer_10.mlp.3",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 66,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9999808091423434,
+    "sparsity": 1.9190857656514382e-05,
+    "near_zero": {
+     "0.001": 0.005157958571277496,
+     "0.01": 0.03765851707910321,
+     "0.1": 0.5131127723138748
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285992.772,
+      "csr": 2421481.544,
+      "coo": 3025861.93,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680820.386,
+      "csr": 1816309.158,
+      "coo": 2420689.544,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0029793781725888325,
+     "0.01": 0.0298302929357022,
+     "0.1": 0.2844826565143824
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.029684278700086806,
+     "0.01": 0.29034974839952254,
+     "0.1": 0.9992374844021268
+    },
+    "rows": 768,
+    "cols": 3072,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9440260,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7080964,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_11.ln_1",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 67,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.001141603214890017,
+     "0.01": 0.011396679357021997,
+     "0.1": 0.11329005393401015
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.006338766391708968,
+     "0.01": 0.05227475941201354,
+     "0.1": 0.3841984586505922
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0013020833333333333,
+     "0.01": 0.0013020833333333333,
+     "0.1": 0.08723958333333333
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_11.self_attention",
+   "op_type": "MultiheadAttention",
+   "category": "attention",
+   "order": 68,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.006338766391708968,
+     "0.01": 0.05227475941201354,
+     "0.1": 0.3841984586505922
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.005051633883248731,
+     "0.01": 0.050398001269035535,
+     "0.1": 0.46916411537648056
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 1769472,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.02411114728009259,
+     "0.01": 0.23508481626157407,
+     "0.1": 0.9892764621310763
+    },
+    "rows": 2304,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 3538944,
+      "bitmap": 3760128,
+      "csr": 7087108,
+      "coo": 10616832,
+      "two_four": 1990656
+     },
+     "int8": {
+      "dense": 1769472,
+      "bitmap": 1990656,
+      "csr": 5317636,
+      "coo": 8847360,
+      "two_four": 1105920
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_11.ln_2",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 69,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0011830848138747886,
+     "0.01": 0.011801885046531303,
+     "0.1": 0.11760800021150593
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0016813663282571913,
+     "0.01": 0.016830649851945854,
+     "0.1": 0.166130076142132
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0,
+     "0.01": 0.0,
+     "0.1": 0.0
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_11.mlp.0",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 70,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0016813663282571913,
+     "0.01": 0.016830649851945854,
+     "0.1": 0.166130076142132
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 9.598403130287648e-05,
+     "0.01": 0.0009639878119712352,
+     "0.1": 0.009868568898054146
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.024057176378038194,
+     "0.01": 0.23720592922634548,
+     "0.1": 0.9954401652018229
+    },
+    "rows": 3072,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9449476,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7090180,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.layers.encoder_layer_11.mlp.1",
+   "op_type": "GELU",
+   "category": "activation",
+   "order": 71,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 9.598403130287648e-05,
+     "0.01": 0.0009639878119712352,
+     "0.1": 0.009868568898054146
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1286016.0,
+      "csr": 2421528.0,
+      "coo": 3025920.0,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680832.0,
+      "csr": 1816344.0,
+      "coo": 2420736.0,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9999724744870981,
+    "sparsity": 2.7525512901861253e-05,
+    "near_zero": {
+     "0.001": 0.004676590921108291,
+     "0.01": 0.05014297469860406,
+     "0.1": 0.4904370769881557
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285982.684,
+      "csr": 2421461.368,
+      "coo": 3025836.71,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680815.342,
+      "csr": 1816294.026,
+      "coo": 2420669.368,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "weight": null
+  },
+  {
+   "name": "encoder.layers.encoder_layer_11.mlp.3",
+   "op_type": "Linear",
+   "category": "mlp",
+   "order": 72,
+   "input": {
+    "shape": [
+     197,
+     3072
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 605184.0,
+    "density": 0.9999724744870981,
+    "sparsity": 2.7525512901861253e-05,
+    "near_zero": {
+     "0.001": 0.004676590921108291,
+     "0.01": 0.05014297469860406,
+     "0.1": 0.4904370769881557
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1210368.0,
+      "bitmap": 1285982.684,
+      "csr": 2421461.368,
+      "coo": 3025836.71,
+      "two_four": 680832.0
+     },
+     "int8": {
+      "dense": 605184.0,
+      "bitmap": 680815.342,
+      "csr": 1816294.026,
+      "coo": 2420669.368,
+      "two_four": 378240.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1210368.0,
+     "int8": 605184.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.004850914763113367,
+     "0.01": 0.048507825719120136,
+     "0.1": 0.451100293464467
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 2359296,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.033794403076171875,
+     "0.01": 0.3269687228732639,
+     "0.1": 0.9983083936903212
+    },
+    "rows": 768,
+    "cols": 3072,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 4718592,
+      "bitmap": 5013504,
+      "csr": 9440260,
+      "coo": 14155776,
+      "two_four": 2654208
+     },
+     "int8": {
+      "dense": 2359296,
+      "bitmap": 2654208,
+      "csr": 7080964,
+      "coo": 11796480,
+      "two_four": 1474560
+     }
+    }
+   }
+  },
+  {
+   "name": "encoder.ln",
+   "op_type": "LayerNorm",
+   "category": "norm",
+   "order": 73,
+   "input": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 0.9999999867808799,
+    "sparsity": 1.321912013536379e-08,
+    "near_zero": {
+     "0.001": 0.0011743205372250422,
+     "0.01": 0.011718221235194585,
+     "0.1": 0.1165910929568528
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321503.996,
+      "csr": 605975.992,
+      "coo": 756479.99,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170207.998,
+      "csr": 454679.994,
+      "coo": 605183.992,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "output": {
+    "shape": [
+     197,
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 151296.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.001440699027072758,
+     "0.01": 0.01438843062605753,
+     "0.1": 0.14289030774111675
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 302592.0,
+      "bitmap": 321504.0,
+      "csr": 605976.0,
+      "coo": 756480.0,
+      "two_four": 170208.0
+     },
+     "int8": {
+      "dense": 151296.0,
+      "bitmap": 170208.0,
+      "csr": 454680.0,
+      "coo": 605184.0,
+      "two_four": 94560.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 302592.0,
+     "int8": 151296.0
+    }
+   },
+   "weight": {
+    "numel": 768,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0,
+     "0.01": 0.0,
+     "0.1": 0.014322916666666666
+    },
+    "rows": 1,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536,
+      "bitmap": 1632,
+      "csr": 3080,
+      "coo": 3840,
+      "two_four": 864
+     },
+     "int8": {
+      "dense": 768,
+      "bitmap": 864,
+      "csr": 2312,
+      "coo": 3072,
+      "two_four": 480
+     }
+    }
+   }
+  },
+  {
+   "name": "heads.head",
+   "op_type": "Linear",
+   "category": "linear",
+   "order": 74,
+   "input": {
+    "shape": [
+     768
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 768.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.0015130208333333332,
+     "0.01": 0.016065104166666667,
+     "0.1": 0.15494010416666668
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 1536.0,
+      "bitmap": 1632.0,
+      "csr": 3080.0,
+      "coo": 3840.0,
+      "two_four": 864.0
+     },
+     "int8": {
+      "dense": 768.0,
+      "bitmap": 864.0,
+      "csr": 2312.0,
+      "coo": 3072.0,
+      "two_four": 480.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 1536.0,
+     "int8": 768.0
+    }
+   },
+   "output": {
+    "shape": [
+     1000
+    ],
+    "calls_per_item": 0.04,
+    "numel_per_item": 1000.0,
+    "density": 1.0,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.002052,
+     "0.01": 0.021614,
+     "0.1": 0.208888
+    },
+    "two_four_compliance": 0.0,
+    "bytes_per_item": {
+     "fp16": {
+      "dense": 2000.0,
+      "bitmap": 2125.0,
+      "csr": 4008.0,
+      "coo": 5000.0,
+      "two_four": 1125.0
+     },
+     "int8": {
+      "dense": 1000.0,
+      "bitmap": 1125.0,
+      "csr": 3008.0,
+      "coo": 4000.0,
+      "two_four": 625.0
+     }
+    },
+    "best_lossless_bytes_per_item": {
+     "fp16": 2000.0,
+     "int8": 1000.0
+    }
+   },
+   "weight": {
+    "numel": 768000,
+    "sparsity": 0.0,
+    "near_zero": {
+     "0.001": 0.01735807291666667,
+     "0.01": 0.1746953125,
+     "0.1": 0.9989505208333334
+    },
+    "rows": 1000,
+    "cols": 768,
+    "two_four_compliance": 0.0,
+    "bytes": {
+     "fp16": {
+      "dense": 1536000,
+      "bitmap": 1632000,
+      "csr": 3076004,
+      "coo": 4608000,
+      "two_four": 864000
+     },
+     "int8": {
+      "dense": 768000,
+      "bitmap": 864000,
+      "csr": 2308004,
+      "coo": 3840000,
+      "two_four": 480000
+     }
+    }
+   }
+  }
+ ],
+ "items_seen": 500,
+ "categories": {
+  "conv": {
+   "ops": 1,
+   "in_numel": 75264000,
+   "in_zeros": 0,
+   "out_numel": 75264000,
+   "out_zeros": 0,
+   "w_numel": 589824,
+   "w_zeros": 0,
+   "input_sparsity": 0.0,
+   "output_sparsity": 0.0,
+   "weight_sparsity": 0.0
+  },
+  "norm": {
+   "ops": 25,
+   "in_numel": 1891200000,
+   "in_zeros": 25,
+   "out_numel": 1891200000,
+   "out_zeros": 11,
+   "w_numel": 19200,
+   "w_zeros": 0,
+   "input_sparsity": 1.321912013536379e-08,
+   "output_sparsity": 5.816412859560068e-09,
+   "weight_sparsity": 0.0
+  },
+  "attention": {
+   "ops": 12,
+   "in_numel": 907776000,
+   "in_zeros": 7,
+   "out_numel": 907776000,
+   "out_zeros": 0,
+   "w_numel": 21233664,
+   "w_zeros": 0,
+   "input_sparsity": 7.711153412295545e-09,
+   "output_sparsity": 0.0,
+   "weight_sparsity": 0.0
+  },
+  "mlp": {
+   "ops": 24,
+   "in_numel": 4538880000,
+   "in_zeros": 1412843,
+   "out_numel": 4538880000,
+   "out_zeros": 0,
+   "w_numel": 56623104,
+   "w_zeros": 0,
+   "input_sparsity": 0.00031127568915679637,
+   "output_sparsity": 0.0,
+   "weight_sparsity": 0.0
+  },
+  "activation": {
+   "ops": 12,
+   "in_numel": 3631104000,
+   "in_zeros": 0,
+   "out_numel": 3631104000,
+   "out_zeros": 1412839,
+   "w_numel": 0,
+   "w_zeros": 0,
+   "input_sparsity": 0.0,
+   "output_sparsity": 0.0003890935098526509,
+   "weight_sparsity": null
+  },
+  "linear": {
+   "ops": 1,
+   "in_numel": 384000,
+   "in_zeros": 0,
+   "out_numel": 500000,
+   "out_zeros": 0,
+   "w_numel": 768000,
+   "w_zeros": 0,
+   "input_sparsity": 0.0,
+   "output_sparsity": 0.0,
+   "weight_sparsity": 0.0
+  }
+ },
+ "totals": {
+  "compute_ops": 38,
+  "operand_input_sparsity": 0.0002558442997705306,
+  "operand_input_near_zero": {
+   "0.001": 0.07302482043726677,
+   "0.01": 0.1872551322781216,
+   "0.1": 0.5302629645162599
+  },
+  "operand_traffic": {
+   "fp16": {
+    "bytes_per_item": {
+     "dense": 22089216.0,
+     "bitmap": 23464140.599999998,
+     "csr": 44245829.199999996,
+     "coo": 55208911.500000015,
+     "two_four": 12425184.0
+    },
+    "best_lossless_bytes_per_item": 22089216.0,
+    "best_lossless_saving": 0.0,
+    "bitmap_saving": -0.06224415570022934
+   },
+   "int8": {
+    "bytes_per_item": {
+     "dense": 11044608.0,
+     "bitmap": 12422358.299999999,
+     "csr": 33204046.899999995,
+     "coo": 44167129.199999996,
+     "two_four": 6902880.0
+    },
+    "best_lossless_bytes_per_item": 11044608.0,
+    "best_lossless_saving": 0.0,
+    "bitmap_saving": -0.12474415570022934
+   }
+  },
+  "items_seen": 500
+ },
+ "meta": {
+  "model": "vit_b_16",
+  "task": "classify",
+  "activation": "GELU",
+  "weights": "IMAGENET1K_V1",
+  "params": 86567656,
+  "samples": "Imagenette-160 val: 500 images (50/class); calibration: 100 train images",
+  "torch": "2.15.0",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "threads": 4,
+  "seconds": 71.7
+ },
+ "metric": {
+  "metric": "top1_imagenette",
+  "value": 0.998,
+  "n": 500
+ }
+}
