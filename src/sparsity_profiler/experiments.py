@@ -17,7 +17,7 @@ from .models import ModelSpec, count_params, load_model
 from .profiler import SparsityProfiler
 from .sparsify import ActivationSparsifier, default_targets
 
-DEFAULT_TARGETS = (0.0, 0.1, 0.25, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
+DEFAULT_TARGETS = (0.0, 0.25, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
 
 
 @dataclass

@@ -56,7 +56,7 @@ def main(argv: list[str] | None = None) -> None:
         type=float,
         nargs="+",
         default=None,
-        help="target per-layer sparsity levels (default: 0 .1 .25 .4 .5 .6 .7 .8 .9)",
+        help="target per-layer sparsity levels (default: 0 .25 .4 .5 .6 .7 .8 .9)",
     )
 
     r = sub.add_parser("report", help="build figures + markdown report from results/")
