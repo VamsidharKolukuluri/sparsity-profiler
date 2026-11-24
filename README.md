@@ -97,11 +97,12 @@ Library use on any model (see `examples/profile_custom_model.py`):
 
 ```python
 from sparsity_profiler import SparsityProfiler
+
 prof = SparsityProfiler(model, thresholds=(1e-2,), dtypes=("fp16", "int8"))
 with prof, torch.no_grad():
     for x in loader:
         model(x)
-summary = prof.summary()   # per-op, per-category and model-level stats (JSON-serialisable)
+summary = prof.summary()  # per-op, per-category and model-level stats (JSON-serialisable)
 ```
 
 Data and weights are downloaded on first use and git-ignored: Imagenette-160
