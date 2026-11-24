@@ -183,6 +183,7 @@ def write_ops_csv(summary: dict, path: Path) -> None:
         for op in summary["ops"]:
             i, o, wt = op["input"], op["output"], op["weight"]
             b16 = i["bytes_per_item"].get("fp16", {})
+            best16 = i["best_lossless_bytes_per_item"].get("fp16", 0)
             w.writerow(
                 [
                     op["order"], op["name"], op["op_type"], op["category"],
@@ -191,7 +192,7 @@ def write_ops_csv(summary: dict, path: Path) -> None:
                     f"{i['two_four_compliance']:.6f}", f"{o['sparsity']:.6f}",
                     wt["numel"] if wt else 0, f"{wt['sparsity']:.6f}" if wt else "",
                     round(b16.get("dense", 0)), round(b16.get("bitmap", 0)),
-                    round(b16.get("csr", 0)), round(i["best_lossless_bytes_per_item"].get("fp16", 0)),
+                    round(b16.get("csr", 0)), round(best16),
                 ]
             )  # fmt: skip
 
