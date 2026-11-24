@@ -14,7 +14,102 @@ ViT and a SiLU/SwiGLU LLM), all on real public data.
 > committed under [`results/`](results/). Memory savings are **analytic estimates** from
 > exact zero counts, not measurements on hardware — see [Limitations](#limitations).
 
-<!-- RESULTS -->
+## Results
+
+The full report, with every per-model table, is in [`results/REPORT.md`](results/REPORT.md).
+
+### 1. Natural activation sparsity and what it is worth in memory
+
+Operator-level profile on **500 Imagenette-160 val images (50/class)** for the vision models,
+and on **32 × 512 WikiText-2 test tokens** for Qwen2.5-0.5B (`results/<model>/profile.json`).
+"Operand input sparsity" is the fraction of exact zeros across all inputs to conv, linear,
+attention and MLP ops. "Saving" is the analytic reduction in activation operand bytes per
+inference compared with dense storage.
+
+| Model | Act. | Dense quality | Operand input sparsity (=0) | near-zero (abs ≤ 0.01) | 2:4-compliant groups | Dense fp16 act. MB/inf | Best lossless fp16 saving | Bitmap fp16 saving | Best lossless int8 saving |
+|---|---|---|---|---|---|---|---|---|---|
+| ResNet-50 | ReLU | 99.2% top-1 | 47.7% | 48.1% | 63.1% | 21.33 | 41.5% | 41.4% | 35.6% |
+| MobileNetV2 | ReLU6 | 97.8% top-1 | 33.0% | 33.4% | 42.4% | 13.53 | 27.4% | 26.8% | 21.8% |
+| MobileNetV3-L | Hardswish/ReLU | 98.8% top-1 | 22.4% | 31.1% | 28.9% | 9.02 | 18.5% | 16.2% | 14.9% |
+| SSDlite-MBv3 | Hardswish/ReLU | (reference) | 15.7% | 19.3% | 18.7% | 20.83 | 12.1% | 9.5% | 8.7% |
+| ViT-B/16 | GELU | 99.8% top-1 | 0.0% | 18.7% | 0.0% | 22.09 | 0.0% | −6.2% | 0.0% |
+| Qwen2.5-0.5B | SiLU (SwiGLU) | ppl 15.98 | 0.0% | 8.0% | 0.0% | 252.58 | 0.0% | −6.2% | 0.0% |
+
+Top-1 is measured on Imagenette, restricted to its 10 ImageNet classes. SSDlite has no
+labels on Imagenette, so its quality is the F1 agreement of its detections with those of the
+dense model (see `experiments.detection_agreement`). Every model here has 0.0 % weight sparsity,
+because they are all dense pretrained checkpoints.
+
+![format savings](results/figures/format_savings.png)
+![depth heatmap](results/figures/depth_heatmap.png)
+
+### 2. Training-free threshold sparsification: quality vs memory traffic
+
+The sweep sets a per-layer calibrated magnitude threshold at target sparsity
+*s* ∈ {0, .25, .4, .5, .6, .7, .8, .9}. Vision models are evaluated on **300 Imagenette-160 val
+images (30/class)**, with thresholds calibrated on 100 *train* images. Qwen is evaluated on
+**32 × 512 WikiText-2 test tokens**, with thresholds calibrated on 8 × 512 *train* tokens.
+The data is in `results/<model>/sweep.{json,csv}`.
+
+| Model | Dense quality | fp16 saving at natural sparsity | Max fp16 saving with ≤ 1 % relative quality loss | at target / achieved sparsity |
+|---|---|---|---|---|
+| ResNet-50 | 99.3% | 41.5% | 41.5% | 0.00 / 48.3% |
+| MobileNetV2 | 97.3% | 27.4% | 30.2% | 0.25 / 37.2% |
+| MobileNetV3-L | 98.3% | 18.4% | 26.1% | 0.25 / 33.3% |
+| SSDlite-MBv3 | 100.0% (ref.) | 12.1% | 12.1% | 0.00 / 16.2% |
+| ViT-B/16 | 99.7% | 0.0% | 39.4% | 0.50 / 46.2% |
+| Qwen2.5-0.5B | ppl 15.98 | 0.0% | 0.0% | 0.00 / 0.0% |
+
+The sweep grid is coarse (steps of 0.10–0.25), so the frontier is only resolved to one grid step.
+
+![sweep pareto](results/figures/sweep_pareto.png)
+
+### Key findings
+
+- **ReLU CNNs are sparse for free.** ResNet-50 activations entering its compute ops are 47.7 %
+  exact zeros. Lossless formats would save an estimated 41.5 % of fp16 activation operand traffic
+  at zero accuracy cost, with bitmap nearly as good as the best format (41.4 %). Thresholding
+  adds almost nothing: at target 0.25 top-1 already drops from 99.3 % to 98.0 %, and at 0.40 it
+  collapses to 44.7 %.
+- **Efficient CNNs have much less natural sparsity, and their hardswish layers do not produce
+  exact zeros.** MobileNetV2 (ReLU6) reaches 33.0 % and MobileNetV3-L 22.4 % operand sparsity.
+  For MobileNetV3-L, 31.1 % of inputs are near-zero (|x| ≤ 0.01) but not exactly zero, and
+  thresholding at 0.25 recovers this, raising its saving from 18.4 % to 26.1 % for −0.3 pt
+  top-1. The SSDlite detector is the most fragile model: at target 0.25 its detection agreement
+  falls to 64.1 %.
+- **GELU/SiLU models have zero exact sparsity**, so any compressed format *costs* memory
+  (bitmap fp16 is −6.2 %) unless they are thresholded. **ViT-B/16 is surprisingly robust**:
+  at target 0.50 (46.2 % achieved) top-1 is 99.3 % against 99.7 % dense, for a 39.4 % fp16
+  traffic saving, close to what ResNet-50 gets for free. It drops off between target 0.50
+  and 0.60 (92.7 %).
+- **The small LLM is the least tolerant.** In Qwen2.5-0.5B, 25 % sparsity raises perplexity
+  from 15.98 to 16.73 (+4.6 %), 40 % raises it to 20.47, and 50 % to 29.01. TEAL reports
+  milder degradation on 7B+ models. A 0.5B model with a uniform per-layer target is a much
+  harder setting, so this is not a direct reproduction of TEAL.
+- **Format choice matters near the break-even density.** For ResNet-50, fp16 operand
+  traffic per inference is 21.33 MB dense, 12.49 MB as a bitmap, 18.80 MB as CSR and
+  28.70 MB as COO, so COO is *larger* than dense. At 50–70 % density, index overhead erases
+  most of the CSR and COO gain. 2:4 would need 12.00 MB, but it is lossless only where every
+  4-group already has ≥ 2 zeros. That holds for 63.1 % of groups in ResNet-50 and 0 % in the
+  GELU/SiLU models (`results/resnet50/profile.json`, `results/figures/break_even.png`).
+
+## Limitations
+
+- **The memory numbers are analytic estimates, not hardware measurements.** They count the
+  bytes each format would need to store each op's input activation, assuming no on-chip reuse.
+  They ignore metadata alignment, DRAM burst granularity, and the compute or decode cost of
+  sparse formats. Real savings depend on the dataflow and the buffer sizes.
+- The sample sizes are modest (300–500 images, 16 k tokens), so one image is 0.33 pt of top-1
+  in the sweep. Small differences, such as ViT's 100.0 % at target 0.40, are within noise.
+- Imagenette top-1 is computed over 10 classes (argmax over the 10 relevant ImageNet logits),
+  which is far easier than full ImageNet-1k. SSDlite quality is agreement with its own dense
+  output, not COCO mAP.
+- The sparsifier uses one uniform target per model with per-layer thresholds. It has no
+  per-layer budget allocation, no fine-tuning and no fused sparse kernels, so these results
+  are a lower bound on what tuned methods (TEAL, CATS, R-Sparse, …) achieve.
+- Weight sparsity is reported but is 0 % for all the dense checkpoints. Pruned checkpoints were
+  out of scope.
+
 
 ## Why
 
