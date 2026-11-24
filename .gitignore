@@ -1,0 +1,16 @@
+# data / weights (downloaded at runtime)
+data/
+*.pt
+*.pth
+*.safetensors
+*.tgz
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.DS_Store

@@ -1,0 +1,40 @@
+[project]
+name = "sparsity-profiler"
+version = "0.1.0"
+description = "Operator-level activation/weight sparsity profiler with an analytic memory-footprint model for sparse-format hardware design."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "torchvision>=0.17",
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+llm = ["transformers>=4.44", "datasets>=2.19"]
+
+[project.scripts]
+sparsity-profiler = "sparsity_profiler.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sparsity_profiler"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
