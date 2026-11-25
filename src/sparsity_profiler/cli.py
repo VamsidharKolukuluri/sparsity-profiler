@@ -1,4 +1,4 @@
-"""Command-line interface: ``sparsity-profiler {profile,sweep,report,formats}``."""
+"""Command-line interface: ``sparsity-profiler {profile,sweep,report,serve,formats}``."""
 
 from __future__ import annotations
 
@@ -62,6 +62,18 @@ def main(argv: list[str] | None = None) -> None:
     r = sub.add_parser("report", help="build figures + markdown report from results/")
     r.add_argument("--out", type=Path, default=Path("results"))
 
+    v = sub.add_parser(
+        "serve", help="build the interactive results explorer and serve it on 127.0.0.1"
+    )
+    v.add_argument("--results", type=Path, default=Path("results"), help="results directory")
+    v.add_argument(
+        "--site", type=Path, default=Path("build/explorer"), help="where to write index.html"
+    )
+    v.add_argument("--host", default="127.0.0.1")
+    v.add_argument("--port", type=int, default=8484, help="falls back to a free port if taken")
+    v.add_argument("--open", action="store_true", help="open the page in the default browser")
+    v.add_argument("--build-only", action="store_true", help="write the site and exit")
+
     f = sub.add_parser("formats", help="print break-even densities for a matrix shape")
     f.add_argument("--rows", type=int, default=3136)
     f.add_argument("--cols", type=int, default=256)
@@ -89,6 +101,13 @@ def main(argv: list[str] | None = None) -> None:
 
         path = build_report(a.out)
         print(f"wrote {path}")
+    elif a.cmd == "serve":
+        from .explorer import build_site, serve
+
+        path = build_site(a.results, a.site)
+        print(f"wrote {path}")
+        if not a.build_only:
+            serve(a.site, a.host, a.port, open_browser=a.open)
     elif a.cmd == "formats":
         from . import formats as F
 
