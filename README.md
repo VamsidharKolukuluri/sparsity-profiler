@@ -17,6 +17,7 @@ ViT and a SiLU/SwiGLU LLM), all on real public data.
 ## Results
 
 The full report, with every per-model table, is in [`results/REPORT.md`](results/REPORT.md).
+To browse the same results interactively, see the [Results explorer](#results-explorer).
 
 ### 1. Natural activation sparsity and what it is worth in memory
 
@@ -92,6 +93,40 @@ The sweep grid is coarse (steps of 0.10–0.25), so the frontier is only resolve
   most of the CSR and COO gain. 2:4 would need 12.00 MB, but it is lossless only where every
   4-group already has ≥ 2 zeros. That holds for 63.1 % of groups in ResNet-50 and 0 % in the
   GELU/SiLU models (`results/resnet50/profile.json`, `results/figures/break_even.png`).
+
+## Results explorer
+
+A local, interactive view of everything under `results/`: the six-model overview, a depth
+heatmap, per-operator and per-category sparsity, dense vs bitmap vs CSR vs COO vs 2:4 bytes
+with the break-even densities, and the threshold-sweep quality-vs-traffic curve with the
+"within 1 % quality" point marked. It is built only from the committed result files (no
+profiling is rerun) and needs no network access.
+
+```bash
+git clone https://github.com/VamsidharKolukuluri/sparsity-profiler.git
+cd sparsity-profiler
+uv sync                           # base install is enough; no extras needed
+uv run sparsity-profiler serve    # prints: Results explorer: http://127.0.0.1:8484/
+```
+
+Open the printed URL, pick a model with the buttons (or click a row of the overview table),
+and hover any bar, cell or point for exact values. The fp16/int8 toggle switches every byte
+figure. Press Ctrl+C to stop the server.
+
+- `--port N` picks another port. If 8484 is taken, a free port is used, and the printed
+  URL is the one to open.
+- `--open` also opens the page in your default browser.
+- `--build-only` writes `build/explorer/index.html` and exits. That file is self-contained
+  (inline CSS, JS, SVG and data), so you can open it directly or copy it anywhere.
+- `--results DIR` and `--site DIR` change where results are read from and where the page is written.
+
+![results explorer overview](docs/explorer-overview.png)
+![results explorer model detail](docs/explorer-model.png)
+
+The break-even chart is exact for each model: every format's size is affine in the number of
+non-zeros, so summing each compute op's coefficients (from its recorded input shape) gives the
+whole-model bytes at any uniform density. Evaluated at each op's measured density, it
+reproduces the recorded byte counts (`tests/test_explorer.py`).
 
 ## Limitations
 
@@ -185,6 +220,7 @@ uv run sparsity-profiler profile --model resnet50 vit_b_16 --eval-per-class 50
 uv run sparsity-profiler profile --model qwen2.5-0.5b --lm-eval-windows 32
 uv run sparsity-profiler sweep   --model mobilenet_v2 --eval-per-class 30 --targets 0 .25 .5 .75
 uv run sparsity-profiler report  # -> results/REPORT.md + results/figures/*.png
+uv run sparsity-profiler serve   # -> interactive explorer on http://127.0.0.1:8484/
 uv run sparsity-profiler formats --rows 3136 --cols 256
 ```
 
@@ -218,9 +254,12 @@ src/sparsity_profiler/
   data.py        Imagenette / WikiText-2 loaders
   experiments.py profile + sweep runners, task metrics
   report.py      figures + markdown report
+  explorer.py    interactive results explorer (static page + local server)
+  explorer_static/ HTML template, CSS and hand-written SVG chart JS
   cli.py         `sparsity-profiler` entry point
 tests/           exact unit tests on tiny synthetic models
 results/         committed JSON/CSV, figures and REPORT.md
+docs/            explorer screenshots
 ```
 
 ## References
